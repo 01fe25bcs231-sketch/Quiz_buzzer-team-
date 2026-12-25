@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Quiz Buzzer</title>
+
+    <link
+        rel="stylesheet"
+        href="participant.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- JOIN SCREEN -->
+
+    <div id="joinScreen" class="screen">
+
+        <h1>QUIZ BUZZER</h1>
+
+        <p>Join the quiz</p>
+
+
+        <input
+            type="text"
+            id="roomCode"
+            placeholder="Enter room code"
+            maxlength="6"
+        >
+
+
+        <input
+            type="number"
+            id="playerNumber"
+            placeholder="Player number"
+            min="1"
+        >
+
+
+        <button id="joinButton">
+            JOIN QUIZ
+        </button>
+
+
+        <p id="joinMessage"></p>
+
+    </div>
+
+
+
+    <!-- PLAYER SCREEN -->
+
+    <div
+        id="playerScreen"
+        class="screen"
+        style="display: none;"
+    >
+
+
+        <!-- CONNECTION -->
+
+        <div
+            id="connectionStatus"
+            class="connectionBadge"
+        >
+
+            <span id="statusLight"></span>
+
+            <span id="statusText">
+                CONNECTED TO HOST
+            </span>
+
+        </div>
+
+
+
+        <!-- PLAYER -->
+
+        <p class="smallTitle">
+            YOU ARE
+        </p>
+
+        <h1 id="playerName">
+            PLAYER -
+        </h1>
+
+
+
+        <!-- QUESTION NUMBER -->
+
+        <p class="smallTitle">
+            QUESTION
+        </p>
+
+        <h2 id="questionNumber">
+            -
+        </h2>
+
+
+
+        <!-- QUESTION TEXT -->
+
+        <div
+            id="questionDisplay"
+            class="questionDisplay"
+        >
+            Waiting for the host...
+        </div>
+
+
+
+        <!-- BUZZER STATE -->
+
+        <div
+            id="buzzerState"
+            class="buzzerLocked"
+        >
+
+            <span id="buzzerStateIcon">
+                🔒
+            </span>
+
+            <span id="buzzerStateText">
+                BUZZER LOCKED
+            </span>
+
+        </div>
+
+
+        <div id="buzzerStatusLight"></div>
+
+
+
+        <!-- BUZZ BUTTON -->
+
+        <button
+            id="buzzButton"
+            disabled
+        >
+
+            <span>
+                BUZZ
+            </span>
+
+            <small>
+                WAITING FOR HOST
+            </small>
+
+        </button>
+
+
+
+        <!-- FINAL SCORES (HIDDEN UNTIL QUIZ ENDS) -->
+
+        <div
+            id="finalScorePanel"
+            class="finalScorePanel"
+            style="display: none;"
+        >
+            <h3>FINAL SCORES</h3>
+            <div id="myFinalScore" class="myFinalScore"></div>
+            <ol id="finalLeaderboard" class="finalLeaderboard"></ol>
+        </div>
+
+
+        <!-- MESSAGE -->
+
+        <h3 id="playerMessage">
+            WAITING FOR QUESTION
+        </h3>
+
+
+
+        <!-- CHANGE PLAYER -->
+
+        <button id="changePlayerButton">
+            CHANGE PLAYER
+        </button>
+
+
+    </div>
+
+
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script src="participant.js"></script>
+
+
+</body>
+
+</html>

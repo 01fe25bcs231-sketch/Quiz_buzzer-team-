@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Buzzer - Host</title>
+
+    <link rel="stylesheet" href="host.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         LOGIN SCREEN
+    ========================== -->
+
+    <div id="loginScreen">
+
+        <h1>QUIZ BUZZER</h1>
+
+        <p>Host Login</p>
+
+        <input
+            type="password"
+            id="hostPassword"
+            placeholder="Enter host password"
+        >
+
+        <button id="loginButton">
+            LOGIN
+        </button>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+
+    <!-- =========================
+         HOST DASHBOARD
+    ========================== -->
+
+    <div id="dashboard" style="display: none;">
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div>
+                <h1>QUIZ BUZZER</h1>
+                <p>Host Dashboard</p>
+            </div>
+
+            <div id="connectionStatus">
+
+                <span id="statusLight"></span>
+
+                <span id="statusText">
+                    CONNECTING...
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             ROOM INFORMATION
+        ========================== -->
+
+        <section class="roomPanel">
+
+            <h2>QUIZ ROOM</h2>
+
+            <div id="roomCode">
+                ------
+            </div>
+
+            <p>
+                Participants can scan the QR code or enter the room code.
+            </p>
+
+            <div id="qrContainer">
+
+                <img
+                    id="qrCode"
+                    alt="Participant QR Code"
+                >
+
+                <p id="joinURL"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             QUIZ UPLOAD
+        ========================== -->
+
+        <section class="quizUploadPanel">
+
+            <div class="sectionHeader">
+
+                <h2>QUIZ</h2>
+
+                <span id="quizStatus">
+                    NO QUIZ UPLOADED
+                </span>
+
+            </div>
+
+
+            <div class="quizUploadControls">
+
+                <input
+                    type="file"
+                    id="quizFile"
+                    accept=".json"
+                    hidden
+                >
+
+                <button id="chooseQuizButton">
+                    CHOOSE FILE
+                </button>
+
+                <button id="uploadQuizButton" disabled>
+                    UPLOAD QUIZ
+                </button>
+
+            </div>
+
+
+            <p id="selectedQuizName">
+                No file selected.
+            </p>
+
+            <p id="quizMessage"></p>
+
+        </section>
+
+
+        <!-- =========================
+             CURRENT QUESTION
+        ========================== -->
+
+        <section
+            class="hostQuestionPanel"
+            id="hostQuestionPanel"
+        >
+
+            <div class="sectionHeader">
+
+                <h2>CURRENT QUESTION</h2>
+
+                <span>
+                    QUESTION
+                    <strong id="questionNumber">
+                        -
+                    </strong>
+                    /
+                    <strong id="totalQuestions">
+                        -
+                    </strong>
+                </span>
+
+            </div>
+
+
+            <div
+                id="hostQuestionDisplay"
+                class="hostQuestionDisplay"
+            >
+
+                <div
+                    id="hostQuestionText"
+                    class="hostQuestionText"
+                >
+                    Upload a quiz and start the question.
+                </div>
+
+
+                <div
+                    id="hostQuestionOptions"
+                    class="hostQuestionOptions"
+                >
+                </div>
+
+
+                <img
+                    id="hostQuestionImage"
+                    class="hostQuestionImage"
+                    style="display: none;"
+                    alt="Question image"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             BUZZER STATUS
+        ========================== -->
+
+        <section class="currentBuzzer">
+
+            <div class="sectionHeader">
+
+                <h2>BUZZER STATUS</h2>
+
+                <span id="questionNumber">
+                    QUESTION -
+                </span>
+
+            </div>
+
+
+            <div
+                id="buzzerState"
+                class="locked"
+            >
+                BUZZER LOCKED
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FIRST BUZZER
+        ========================== -->
+
+        <section class="firstBuzzerPanel">
+
+            <div class="sectionHeader">
+
+                <h2>FIRST BUZZER</h2>
+
+            </div>
+
+
+            <div id="firstBuzzer">
+                WAITING
+            </div>
+
+
+            <p id="firstBuzzerStatus">
+                No one has buzzed yet.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             BUZZ ORDER
+        ========================== -->
+
+        <section>
+
+            <div class="sectionHeader">
+
+                <h2>BUZZ ORDER</h2>
+
+                <span>
+                    Complete order
+                </span>
+
+            </div>
+
+
+            <ol id="buzzOrder">
+            </ol>
+
+        </section>
+
+
+        <!-- =========================
+             CONNECTED PLAYERS
+        ========================== -->
+
+        <section>
+
+            <div class="sectionHeader">
+
+                <h2>PLAYERS</h2>
+
+                <span>
+                    Online:
+                    <strong id="onlineCount">
+                        0
+                    </strong>
+                </span>
+
+            </div>
+
+
+            <div id="playerGrid">
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CONTROLS
+        ========================== -->
+
+        <section>
+
+            <div class="sectionHeader">
+
+                <h2>CONTROLS</h2>
+
+            </div>
+
+
+            <div class="controls">
+
+                <button id="startQuestionButton">
+                    START QUESTION
+                </button>
+
+                <button id="lockButton">
+                    LOCK BUZZER
+                </button>
+
+                <button id="resetButton">
+                    RESET BUZZERS
+                </button>
+
+                <button id="nextQuestionButton">
+                    NEXT QUESTION
+                </button>
+
+                <button id="endQuizButton">
+                    END QUIZ
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =========================
+         SOCKET.IO
+    ========================== -->
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script src="host.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,656 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #101010;
+    color: #f5f5f5;
+    min-height: 100vh;
+}
+
+/* =========================================
+   LOGIN
+========================================= */
+
+#loginScreen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+#loginScreen h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+#loginScreen p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+#hostPassword {
+    width: 320px;
+    max-width: 90%;
+    padding: 15px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #1b1b1b;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+#hostPassword:focus {
+    border-color: #ffd400;
+}
+
+#loginButton {
+    width: 320px;
+    max-width: 90%;
+    margin-top: 14px;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #ffd400;
+    color: #111;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#loginButton:hover {
+    background: #ffe34d;
+}
+
+#loginMessage {
+    margin-top: 15px;
+    color: #ff6666;
+}
+
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+#dashboard {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 40px;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    border-bottom: 1px solid #292929;
+}
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #999;
+    margin-top: 5px;
+}
+
+#connectionStatus {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border-radius: 20px;
+    background: #1b1b1b;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#statusLight {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #777;
+}
+
+#statusLight.connected {
+    background: #28d46b;
+}
+
+#statusLight.disconnected {
+    background: #ff4141;
+}
+
+#connectionStatus.connected {
+    color: #28d46b;
+}
+
+#connectionStatus.disconnected {
+    color: #ff4141;
+}
+
+
+/* =========================================
+   COMMON SECTIONS
+========================================= */
+
+section {
+    margin: 20px;
+    padding: 25px;
+    background: #181818;
+    border: 1px solid #292929;
+    border-radius: 12px;
+}
+
+section h2 {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.sectionHeader span {
+    color: #aaa;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   ROOM
+========================================= */
+
+.roomPanel {
+    text-align: center;
+}
+
+.roomPanel h2 {
+    margin-bottom: 15px;
+}
+
+#roomCode {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 10px;
+    background: #222;
+    color: #ffd400;
+    font-size: 38px;
+    font-weight: bold;
+    letter-spacing: 7px;
+}
+
+.roomPanel > p {
+    margin-top: 12px;
+    color: #999;
+}
+
+#qrContainer {
+    margin-top: 20px;
+}
+
+#qrCode {
+    width: 190px;
+    height: 190px;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+}
+
+#joinURL {
+    margin-top: 10px;
+    color: #aaa;
+    font-size: 12px;
+    word-break: break-all;
+}
+
+
+/* =========================================
+   QUIZ UPLOAD
+========================================= */
+
+.quizUploadPanel {
+    border: 1px solid #383838;
+}
+
+.quizUploadPanel .sectionHeader {
+    margin-bottom: 20px;
+}
+
+#quizStatus {
+    color: #ffd400;
+    font-weight: bold;
+}
+
+.quizUploadControls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quizUploadControls button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#uploadQuizButton {
+    background: #ffd400;
+    color: #111;
+}
+
+#uploadQuizButton:hover {
+    background: #ffe34d;
+}
+
+#uploadQuizButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#chooseQuizButton {
+    background: #292929;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+#chooseQuizButton:hover {
+    background: #353535;
+}
+
+#chooseQuizButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#selectedQuizName {
+    margin-top: 15px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+#quizMessage {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+#quizMessage.info {
+    color: #aaa;
+}
+
+#quizMessage.success {
+    color: #28d46b;
+}
+
+#quizMessage.error {
+    color: #ff5555;
+}
+
+
+/* =========================================
+   QUESTION
+========================================= */
+
+.currentBuzzer {
+    text-align: center;
+}
+
+.currentBuzzer .sectionHeader {
+    justify-content: center;
+}
+
+#questionNumber {
+    color: #ffd400;
+    font-size: 18px;
+}
+
+
+/* =========================================
+   BUZZER STATUS
+========================================= */
+
+#buzzerState {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#buzzerState.locked {
+    background: rgba(255, 65, 65, 0.12);
+    border: 1px solid #7a2929;
+    color: #ff5555;
+}
+
+#buzzerState.open {
+    background: rgba(40, 212, 107, 0.12);
+    border: 1px solid #287a4a;
+    color: #28d46b;
+}
+
+
+/* =========================================
+   FIRST BUZZER
+========================================= */
+
+.firstBuzzerPanel {
+    text-align: center;
+}
+
+#firstBuzzer {
+    margin-top: 18px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #ffd400;
+    color: #111;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+#firstBuzzerStatus {
+    margin-top: 12px;
+    color: #999;
+}
+
+
+/* =========================================
+   BUZZ ORDER
+========================================= */
+
+#buzzOrder {
+    margin-top: 18px;
+    list-style: none;
+}
+
+#buzzOrder li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    padding: 15px 18px;
+    border-radius: 8px;
+    background: #222;
+    border: 1px solid #303030;
+}
+
+#buzzOrder li span {
+    color: #999;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#buzzOrder li strong {
+    font-size: 17px;
+}
+
+#buzzOrder li.firstBuzzerItem {
+    border-color: #ffd400;
+    background: #282500;
+}
+
+#buzzOrder li.firstBuzzerItem span {
+    color: #ffd400;
+}
+
+
+/* =========================================
+   PLAYERS
+========================================= */
+
+#playerGrid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(170px, 1fr)
+    );
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.playerCard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border-radius: 9px;
+    background: #222;
+    border: 1px solid #333;
+}
+
+.playerCard strong {
+    font-size: 17px;
+}
+
+.playerCard span {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.playerCard.online {
+    border-color: #286b43;
+}
+
+.playerCard.online span {
+    color: #28d46b;
+}
+
+.playerCard.offline {
+    opacity: 0.55;
+}
+
+.playerCard.offline span {
+    color: #ff5555;
+}
+
+#onlineCount {
+    color: #28d46b;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(
+        5,
+        1fr
+    );
+    gap: 12px;
+}
+
+.controls button {
+    min-height: 52px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #ffd400;
+    color: #111;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background: #ffe34d;
+}
+
+.controls button:disabled {
+    background: #333;
+    color: #777;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .controls {
+        grid-template-columns: repeat(
+            2,
+            1fr
+        );
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    #loginScreen h1 {
+        font-size: 30px;
+    }
+
+    #roomCode {
+        font-size: 28px;
+        letter-spacing: 4px;
+    }
+
+    #firstBuzzer {
+        font-size: 28px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .quizUploadControls {
+        flex-direction: column;
+    }
+
+    .quizUploadControls button {
+        width: 100%;
+    }
+
+}
+
+/* =========================================
+   SCORING PANEL (HOST ONLY)
+========================================= */
+
+.scoringPanel {
+    border: 1px solid #4a4200;
+}
+
+.scoringControls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    margin-top: 16px;
+}
+
+.scoringField {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.scoringField label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+#scorePlayerSelect {
+    min-width: 220px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #222;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+}
+
+#scorePlayerSelect:focus {
+    border-color: #ffd400;
+}
+
+.pointButtons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pointBtn {
+    min-width: 52px;
+    padding: 12px 16px;
+    border: 1px solid #ffd400;
+    border-radius: 8px;
+    background: #242000;
+    color: #ffd400;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, transform 0.08s;
+}
+
+.pointBtn:hover {
+    background: #ffd400;
+    color: #111;
+}
+
+.pointBtn:active {
+    transform: scale(0.95);
+}
+
+#scoreFeedback {
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#scoreFeedback.success {
+    color: #28d46b;
+}
+
+#scoreFeedback.error {
+    color: #ff5555;
+}
+
+.playerScoreBadge {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffd400;
+}

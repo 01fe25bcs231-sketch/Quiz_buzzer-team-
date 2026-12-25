@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Buzzer - Host</title>
+</head>
+
+<body>
+
+    <h1>QUIZ BUZZER - HOST</h1>
+
+    <div id="loginArea">
+
+        <h2>Host Login</h2>
+
+        <input type="password" id="hostPassword" placeholder="Enter host password">
+
+        <button id="loginButton">LOGIN</button>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+
+    <div id="hostControls" style="display: none;">
+
+        <h2>Buzz Order</h2>
+
+        <ol id="buzzOrder">
+        </ol>
+
+        <button id="resetButton">RESET BUZZER</button>
+
+    </div>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+
+        const socket = io();
+
+        const hostPassword = document.getElementById("hostPassword");
+        const loginButton = document.getElementById("loginButton");
+        const loginMessage = document.getElementById("loginMessage");
+
+        const hostControls = document.getElementById("hostControls");
+        const buzzOrder = document.getElementById("buzzOrder");
+        const resetButton = document.getElementById("resetButton");
+
+
+        loginButton.addEventListener("click", () => {
+
+            const password = hostPassword.value;
+
+            socket.emit("hostLogin", password);
+
+        });
+
+
+        socket.on("hostLoginResult", (success) => {
+
+            if (success) {
+
+                loginMessage.textContent = "Host login successful!";
+
+                hostControls.style.display = "block";
+
+            } else {
+
+                loginMessage.textContent = "Wrong password!";
+
+            }
+
+        });
+
+
+        socket.on("buzzUpdate", (order) => {
+
+            buzzOrder.innerHTML = "";
+
+            order.forEach((team, index) => {
+
+                const item = document.createElement("li");
+
+                item.textContent = `Team ${team}`;
+
+                buzzOrder.appendChild(item);
+
+            });
+
+        });
+
+
+        resetButton.addEventListener("click", () => {
+
+            socket.emit("reset");
+
+        });
+
+    </script>
+
+</body>
+</html>
