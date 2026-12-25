@@ -1,17 +1,16 @@
 # Real-Time Multiplayer Quiz Buzzer System
 
-A real-time web application built for KLE Technological University's Web Technology Laboratory, enabling quiz hosts and participants to join rooms, upload JSON question sets, and compete with synchronized buzzer locking and live scoring.
+Node.js, Express, and Socket.IO quiz buzzer with room codes, QR joins, JSON upload (Multer), and live scoring.
 
-## Tech Stack
-- **Backend & Real-Time:** Node.js, Express.js, Socket.IO
-- **Uploads & State:** Multer, JavaScript `Map` / `Set` room & game state (`server/game.js`, `server/players.js`, `server/rooms.js`, `server/server.js`, `server.js`)
-- **Frontend:** HTML5, CSS3, JavaScript (`public/`)
+## Run Locally
+git clone https://github.com/01fe25bcs231-sketch/Quiz_buzzer-team-.git
+cd Quiz_buzzer-team-
+npm install
+npm start
 
-## Prerequisites
-- [Node.js](https://nodejs.org/) (v18+ recommended) and `npm`
+- Host: http://localhost:3000/host/ (password: quiz123)
+- Participant: http://localhost:3000/participant/
 
-## Setup & Installation
-1. Clone the repository and open the folder:
-   ```bash
-   git clone [https://github.com/01fe25bcs231-sketch/Quiz_buzzer-team-.git](https://github.com/01fe25bcs231-sketch/Quiz_buzzer-team-.git)
-   cd Quiz_buzzer-team-
+## Links
+- GitHub: https://github.com/01fe25bcs231-sketch/Quiz_buzzer-team-
+- Live App: (add after Render deploy)
