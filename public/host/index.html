@@ -2,21 +2,10 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz Buzzer - Host</title>
-
-    <link
-        rel="stylesheet"
-        href="host.css"
-    >
-
+    <link rel="stylesheet" href="/host/host.css">
 </head>
 
 <body>
@@ -26,9 +15,7 @@
 ================================================== -->
 
 <div id="loginScreen">
-
     <h1>QUIZ BUZZER</h1>
-
     <p>HOST CONTROL PANEL</p>
 
     <input
@@ -37,12 +24,11 @@
         placeholder="Host password"
     >
 
-    <button id="loginButton">
+    <button type="button" id="loginButton">
         LOGIN
     </button>
 
     <p id="loginMessage"></p>
-
 </div>
 
 
@@ -50,80 +36,43 @@
      DASHBOARD
 ================================================== -->
 
-<div
-    id="dashboard"
-    style="display:none;"
->
+<div id="dashboard" style="display:none;">
 
     <header>
-
         <div>
-
             <h1>QUIZ BUZZER</h1>
-
             <p>HOST CONTROL PANEL</p>
-
         </div>
 
         <div id="connectionStatus">
-
             <span id="statusLight"></span>
-
-            <span id="statusText">
-                CONNECTED
-            </span>
-
+            <span id="statusText">CONNECTED</span>
         </div>
-
     </header>
-
 
     <!-- ROOM -->
 
     <section class="roomPanel">
-
         <h2>QUIZ ROOM</h2>
 
-        <div id="roomCode">
-            ------
-        </div>
-
-        <p>
-            Give this room code to participants
-        </p>
+        <div id="roomCode">------</div>
+        <p>Give this room code to participants</p>
 
         <div id="qrContainer">
-
-            <img
-                id="qrCode"
-                alt="Quiz Join QR Code"
-            >
-
-            <p id="joinURL">
-                Scan to join the quiz
-            </p>
-
+            <img id="qrCode" alt="Quiz Join QR Code">
+            <p id="joinURL">Scan to join the quiz</p>
         </div>
-
     </section>
-
 
     <!-- QUIZ UPLOAD -->
 
     <section class="quizUploadPanel">
-
         <div class="sectionHeader">
-
             <h2>QUIZ</h2>
-
-            <span id="quizStatus">
-                NO QUIZ LOADED
-            </span>
-
+            <span id="quizStatus">NO QUIZ LOADED</span>
         </div>
 
         <div class="quizUploadControls">
-
             <input
                 type="file"
                 id="quizFile"
@@ -131,168 +80,79 @@
                 hidden
             >
 
-            <button id="uploadQuizButton">
-                UPLOAD QUIZ
-            </button>
-
-            <button
-                id="chooseQuizButton"
-                class="secondaryButton"
-            >
-                CHOOSE FILE
-            </button>
-
+            <button type="button" id="uploadQuizButton">UPLOAD QUIZ</button>
+            <button type="button" id="chooseQuizButton" class="secondaryButton">CHOOSE FILE</button>
         </div>
 
-        <p id="selectedQuizName">
-            No quiz file selected
-        </p>
-
+        <p id="selectedQuizName">No quiz file selected</p>
         <p id="quizMessage"></p>
-
-        <p>
-            TOTAL QUESTIONS:
-            <strong id="totalQuestions">0</strong>
-        </p>
-
+        <p>TOTAL QUESTIONS: <strong id="totalQuestions">0</strong></p>
     </section>
-
 
     <!-- CURRENT QUESTION -->
 
-    <section
-        id="hostQuestionPanel"
-        class="currentBuzzer"
-    >
-
+    <section id="hostQuestionPanel" class="currentBuzzer">
         <div class="sectionHeader">
-
             <h2>QUESTION</h2>
-
-            <span>
-                QUESTION
-                <strong id="questionNumber">
-                    -
-                </strong>
-            </span>
-
+            <span>QUESTION <strong id="questionNumber">-</strong></span>
         </div>
 
-        <div
-            id="hostQuestionDisplay"
-            style="display:none;"
-        >
-
-            <div
-                id="hostQuestionText"
-                class="hostQuestionText"
-            ></div>
-
-            <div
-                id="hostQuestionOptions"
-                class="hostQuestionOptions"
-            ></div>
-
+        <div id="hostQuestionDisplay" style="display:none;">
+            <div id="hostQuestionText" class="hostQuestionText"></div>
+            <div id="hostQuestionOptions" class="hostQuestionOptions"></div>
             <img
                 id="hostQuestionImage"
                 class="hostQuestionImage"
                 style="display:none;"
                 alt="Question image"
             >
-
         </div>
-
     </section>
 
     <!-- ==================================================
      CORRECT ANSWER - HOST ONLY
 ================================================== -->
 
-<section class="hostAnswerPanel">
-
-    <h2>CORRECT ANSWER</h2>
-
-    <div id="correctAnswerDisplay">
-        -
-    </div>
-
-    <p>
-        This answer is visible only to the host.
-    </p>
-
-</section>
+    <section class="hostAnswerPanel">
+        <h2>CORRECT ANSWER</h2>
+        <div id="correctAnswerDisplay">-</div>
+        <p>This answer is visible only to the host.</p>
+    </section>
 
     <!-- BUZZER STATUS -->
 
     <section class="currentBuzzer">
-
         <h2>BUZZER STATUS</h2>
-
-        <div
-            id="buzzerState"
-            class="locked"
-        >
-            BUZZERS LOCKED
-        </div>
-
+        <div id="buzzerState" class="locked">BUZZERS LOCKED</div>
     </section>
-
 
     <!-- FIRST BUZZER -->
 
     <section class="firstBuzzerPanel">
-
         <h2>FIRST BUZZER</h2>
-
-        <div id="firstBuzzer">
-            WAITING
-        </div>
-
-        <p id="firstBuzzerStatus">
-            No player has buzzed yet
-        </p>
-
+        <div id="firstBuzzer">WAITING</div>
+        <p id="firstBuzzerStatus">No player has buzzed yet</p>
     </section>
-
 
     <!-- BUZZ ORDER -->
 
     <section class="buzzPanel">
-
         <div class="sectionHeader">
-
             <h2>BUZZ ORDER</h2>
-
-            <span>
-                Total:
-                <strong id="buzzCount">
-                    0
-                </strong>
-            </span>
-
+            <span>Total: <strong id="buzzCount">0</strong></span>
         </div>
-
         <ol id="buzzOrder"></ol>
-
     </section>
-
 
     <!-- AWARD SCORE (HOST ONLY - 1) -->
 
     <section class="scoringPanel">
-
         <div class="sectionHeader">
-
-            <h2>AWARD SCORE (1 )</h2>
-
-            <span>
-                Hidden from participants until End Quiz
-            </span>
-
+            <h2>AWARD SCORE (1)</h2>
+            <span>Hidden from participants until End Quiz</span>
         </div>
 
         <div class="scoringControls">
-
             <div class="scoringField">
                 <label for="scorePlayerSelect">PLAYER</label>
                 <select id="scorePlayerSelect">
@@ -301,84 +161,40 @@
             </div>
 
             <div class="scoringField">
-                <label>POINTS (1 )</label>
+                <label>POINTS (1)</label>
                 <div class="pointButtons" id="pointButtons">
                     <button type="button" class="pointBtn" data-points="1">+1</button>
-                   
                 </div>
             </div>
-
         </div>
 
         <p id="scoreFeedback"></p>
-
     </section>
-
 
     <!-- PLAYERS -->
 
     <section class="playersPanel">
-
         <div class="sectionHeader">
-
             <h2>CONNECTED PLAYERS &amp; LIVE SCORES (HOST ONLY)</h2>
-
-            <span id="onlineCount">
-                0 ONLINE
-            </span>
-
+            <span id="onlineCount">0 ONLINE</span>
         </div>
-
         <div id="playerGrid"></div>
-
     </section>
-
 
     <!-- CONTROLS -->
 
     <section class="controls">
-
-        <button
-            id="startQuestionButton"
-            disabled
-        >
-            START QUESTION
-        </button>
-
-        <button
-            id="lockButton"
-            disabled
-        >
-            LOCK BUZZERS
-        </button>
-
-        <button
-            id="resetButton"
-            disabled
-        >
-            RESET ROUND
-        </button>
-
-        <button
-            id="nextQuestionButton"
-            disabled
-        >
-            NEXT QUESTION
-        </button>
-
-        <button id="endQuizButton">
-            END QUIZ
-        </button>
-
+        <button type="button" id="startQuestionButton" disabled>START QUESTION</button>
+        <button type="button" id="lockButton" disabled>LOCK BUZZERS</button>
+        <button type="button" id="resetButton" disabled>RESET ROUND</button>
+        <button type="button" id="nextQuestionButton" disabled>NEXT QUESTION</button>
+        <button type="button" id="endQuizButton">END QUIZ</button>
     </section>
 
 </div>
 
-
 <script src="/socket.io/socket.io.js"></script>
-
-<script src="host.js"></script>
+<script src="/host/host.js"></script>
 
 </body>
-
 </html>
