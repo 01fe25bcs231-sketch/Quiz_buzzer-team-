@@ -19,5 +19,7 @@ A real-time web application built for KLE Technological University's Web Technol
 ## Setup & Installation
 1. Clone or extract the repository and open a terminal in the project folder:
    ```bash
-   git clone [https://github.com/01fe25bcs231-sketch/Quiz_buzzer-team-.git](https://github.com/01fe25bcs231-sketch/Quiz_buzzer-team-.git)
+git clone https://github.com/01fe25bcs231-sketch/Quiz_buzzer-team-.git
+cd Quiz_buzzer-team-
+
    cd Quiz_buzzer-team-
